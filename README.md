@@ -1,6 +1,6 @@
 # sports-prediction-os
 
-Arsenal drew Liverpool 2-2 and the box score calls it even. The shots don't.
+Give Arsenal and Liverpool two goals each in an invented match. The box score reads even.
 Liverpool built 2.13 expected goals and walked away with two; Arsenal built 1.49
 and also got two. Same scoreline, different luck. sports-prediction-os is a soccer
 analytics surface that reads the gap between what a team should have scored and
@@ -35,14 +35,16 @@ analytical surface backed by public data.
 git clone https://github.com/AthenaTheOwl/sports-prediction-os
 cd sports-prediction-os
 uv sync
-uv run sports-os show        # ranked read of the committed sample match
+uv run sports-os show        # ranked read of the illustrative match
+uv run sports-os show --match path/to/match.json  # read your own artifact
 ```
 
 `show` reads the committed sample match (`data/sample/match-26618.json`), ranks its
 shots by xG, rolls them up per team, and prints the headline finding — offline, no
-network, no secrets:
+network, no secrets. For your own match, use the sample JSON shape with both teams, the score and the complete shot list. The same integrity checks apply.
 
 ```
+Illustrative match: the date, score and shots are invented.
 Arsenal 2-2 Liverpool  EPL 2024-25 - 2025-04-12 16:30:00
 12 shots - 3.62 total xG
 
@@ -68,8 +70,7 @@ finding: Arsenal scored 2 from 1.49 xG (+0.51) - the scoreline ran ahead of the
 chances created.
 ```
 
-Salah's 0.76-xG strike was the best chance on the pitch, and Liverpool still didn't
-win. That's the whole pitch for looking past the result.
+In the sample, Salah takes the best chance on the pitch at 0.76 xG. Change that shot in a copy of the JSON to see how much of Liverpool’s advantage depends on a single opportunity.
 
 ## Live demo
 

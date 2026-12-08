@@ -1,6 +1,7 @@
 {
   "match_id": "26618",
-  "provider": "understat",
+  "provider": "synthetic",
+  "data_status": "illustrative",
   "league": "EPL",
   "season": "2024-25",
   "datetime": "2025-04-12 16:30:00",
@@ -8,7 +9,7 @@
   "a_team": "Liverpool",
   "h_goals": 2,
   "a_goals": 2,
-  "note": "Committed sample artifact. Shot-level data shaped like the Understat fetcher output (sources/understat.py Shot model). Offline; no network. Used by `sports-os show` and streamlit_app.py.",
+  "note": "Illustrative match with invented events, date and scoreline. Shot-level data shaped like the Understat fetcher output (sources/understat.py Shot model). Offline; no network. Used by `sports-os show` and streamlit_app.py.",
   "shots": [
     {"id": "s01", "minute": 9, "player": "Bukayo Saka", "team": "Arsenal", "x": 0.91, "y": 0.52, "xG": 0.27, "result": "Goal", "situation": "OpenPlay", "body_part": "RightFoot"},
     {"id": "s02", "minute": 18, "player": "Mohamed Salah", "team": "Liverpool", "x": 0.88, "y": 0.61, "xG": 0.19, "result": "SavedShot", "situation": "OpenPlay", "body_part": "LeftFoot"},

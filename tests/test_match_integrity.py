@@ -70,12 +70,10 @@ def test_away_goals_require_nonnegative_integer(tmp_path):
         load_report(_write(tmp_path, lambda d: d.update(a_goals=-1)))
 
 
-def test_cli_reports_invalid_artifact_without_a_traceback(monkeypatch, capsys):
+def test_cli_reports_invalid_artifact_without_a_traceback(tmp_path, capsys):
     from sports_os import cli
 
-    def invalid():
-        raise ValueError("shot xG must be finite")
-
-    monkeypatch.setattr(cli, "load_report", invalid)
-    assert cli.main(["show"]) == 1
-    assert "match artifact invalid: shot xG must be finite" in capsys.readouterr().err
+    match = tmp_path / "match.json"
+    match.write_text("{}", encoding="utf-8")
+    assert cli.main(["show", "--match", str(match)]) == 1
+    assert "match artifact invalid: home and away teams" in capsys.readouterr().err

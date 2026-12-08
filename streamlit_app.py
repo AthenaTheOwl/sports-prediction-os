@@ -33,8 +33,8 @@ def load_match() -> dict:
 
 st.title("sports-prediction-os")
 st.caption(
-    "offline read of a committed sample match: shots ranked by xG, "
-    "per-team summary, and the headline finding. not a betting product."
+    "Illustrative match. The teams and players are familiar names. The date, score and shots are invented. "
+    "Edit the shots below to see how their quality changes the team totals."
 )
 
 if not SAMPLE_MATCH.exists():

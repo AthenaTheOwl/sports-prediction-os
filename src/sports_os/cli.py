@@ -29,7 +29,7 @@ from .sources.understat import (
 )
 
 
-def _cmd_show(_args: argparse.Namespace) -> int:
+def _cmd_show(args: argparse.Namespace) -> int:
     """No-arg, offline, read-only read of the committed sample match.
 
     Prints a ranked shot table (by xG), a per-team summary, and a
@@ -38,20 +38,22 @@ def _cmd_show(_args: argparse.Namespace) -> int:
     from rich.console import Console
     from rich.table import Table
 
-    if not SAMPLE_MATCH.exists():
+    match_path = Path(args.match) if args.match else SAMPLE_MATCH
+    if not match_path.is_file():
         print(
-            f"no sample match artifact at {SAMPLE_MATCH} — "
-            "expected a committed data/sample/*.json file.",
+            f"match artifact not found: {match_path}",
             file=sys.stderr,
         )
         return 1
 
     try:
-        report = load_report()
+        report = load_report(match_path)
     except (OSError, ValueError) as exc:
         print(f"match artifact invalid: {exc}", file=sys.stderr)
         return 1
     console = Console()
+    if report.illustrative:
+        console.print("Illustrative match: the date, score and shots are invented.")
 
     console.print(
         f"[bold]{report.scoreline}[/bold]  "
@@ -158,6 +160,7 @@ def build_parser() -> argparse.ArgumentParser:
         "show",
         help="print a ranked, readable read of the committed sample match",
     )
+    show.add_argument("--match", metavar="PATH", help="read a local match-and-shots JSON artifact")
     show.set_defaults(func=_cmd_show)
 
     reg = sub.add_parser("registry", help="dump the parsed source registry")

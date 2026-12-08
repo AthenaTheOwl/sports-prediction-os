@@ -67,6 +67,7 @@ class MatchReport:
     datetime: str
     shots: list[Shot]
     teams: list[TeamLine]
+    illustrative: bool = False
 
     @property
     def scoreline(self) -> str:
@@ -185,6 +186,7 @@ def load_report(path: Path | str = SAMPLE_MATCH) -> MatchReport:
         datetime=str(data.get("datetime", "")),
         shots=shots,
         teams=teams,
+        illustrative=data.get("data_status") == "illustrative",
     )
 
 
