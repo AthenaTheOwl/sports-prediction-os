@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 from pydantic import ValidationError
 
-from .analysis import SAMPLE_MATCH, load_report
+from .analysis import PUBLISHED_REPORT, SAMPLE_MATCH, load_report
 from .registry import load_registry
 from .sources.understat import (
     DEFAULT_CACHE as UNDERSTAT_CACHE,
@@ -37,6 +37,10 @@ def _cmd_show(args: argparse.Namespace) -> int:
     """
     from rich.console import Console
     from rich.table import Table
+
+    if not args.match and not args.sample:
+        print(PUBLISHED_REPORT.read_text(encoding="utf-8").rstrip())
+        return 0
 
     match_path = Path(args.match) if args.match else SAMPLE_MATCH
     if not match_path.is_file():
@@ -158,9 +162,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     show = sub.add_parser(
         "show",
-        help="print a ranked, readable read of the committed sample match",
+        help="open the published match analysis, a sample shot lab or a supplied match",
     )
-    show.add_argument("--match", metavar="PATH", help="read a local match-and-shots JSON artifact")
+    edition = show.add_mutually_exclusive_group()
+    edition.add_argument("--match", metavar="PATH", help="read a local match-and-shots JSON artifact")
+    edition.add_argument("--sample", action="store_true", help="open the illustrative shot-level match")
     show.set_defaults(func=_cmd_show)
 
     reg = sub.add_parser("registry", help="dump the parsed source registry")

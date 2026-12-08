@@ -14,12 +14,14 @@ recomputing the ranked report, per-team xG rollups, and the headline finding.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "src"))
 SAMPLE_MATCH = HERE / "data" / "sample" / "match-26618.json"
 
 GOAL_RESULTS = {"Goal"}
@@ -32,6 +34,13 @@ def load_match() -> dict:
 
 
 st.title("sports-prediction-os")
+view = st.radio("Match view", ["December 6 derby report", "Shot lab"], horizontal=True)
+if view == "December 6 derby report":
+    from sports_os.analysis import PUBLISHED_REPORT
+
+    st.markdown(PUBLISHED_REPORT.read_text(encoding="utf-8"))
+    st.stop()
+
 st.caption(
     "Illustrative match. The teams and players are familiar names. The date, score and shots are invented. "
     "Edit the shots below to see how their quality changes the team totals."
@@ -154,10 +163,8 @@ st.caption(
 )
 
 try:
-    import sys
     import tempfile
 
-    sys.path.insert(0, str(HERE / "src"))
     from sports_os.analysis import load_report
 
     default_doc = {

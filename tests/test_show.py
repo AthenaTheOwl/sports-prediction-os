@@ -53,7 +53,7 @@ def test_headline_pins_leader_branch_for_sample() -> None:
 def test_show_verb_runs_offline_and_prints_ranked_result() -> None:
     buf = io.StringIO()
     with redirect_stdout(buf):
-        rc = main(["show"])
+        rc = main(["show", "--sample"])
     out = buf.getvalue()
     assert rc == 0
     assert "team summary" in out
@@ -122,3 +122,11 @@ def test_headline_threshold_uses_the_displayed_two_dp_gap(tmp_path) -> None:
     assert report.headline() == (
         "Home scored 3 from 2.95 xG (+0.05) - the scoreline ran ahead of the chances created."
     )
+
+
+def test_published_match_is_the_default(capsys) -> None:
+    assert main(["show"]) == 0
+    report = capsys.readouterr().out
+    assert "Tottenham Hotspur 1-1 Arsenal" in report
+    assert "1.81 expected goals" in report and "0.95" in report
+    assert "0.86 xG gap" in report and "premierleague.com" in report

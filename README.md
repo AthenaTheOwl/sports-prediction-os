@@ -1,10 +1,6 @@
 # sports-prediction-os
 
-Give Arsenal and Liverpool two goals each in an invented match. The box score reads even.
-Liverpool built 2.13 expected goals and walked away with two; Arsenal built 1.49
-and also got two. Same scoreline, different luck. sports-prediction-os is a soccer
-analytics surface that reads the gap between what a team should have scored and
-what the keeper let in — and tells you which side the scoreboard flattered.
+Spurs and Arsenal drew 1–1 on December 6. The Premier League recorded 1.81 xG for Spurs and 0.95 for Arsenal. The [derby report](src/sports_os/reports/2026-12-06-north-london.md) opens by default. The separate shot lab lets a reader rank events or analyze their own match.
 
 ## What it does
 
@@ -35,11 +31,12 @@ analytical surface backed by public data.
 git clone https://github.com/AthenaTheOwl/sports-prediction-os
 cd sports-prediction-os
 uv sync
-uv run sports-os show        # ranked read of the illustrative match
+uv run sports-os show           # December 6 derby report
+uv run sports-os show --sample  # illustrative shot-level match
 uv run sports-os show --match path/to/match.json  # read your own artifact
 ```
 
-`show` reads the committed sample match (`data/sample/match-26618.json`), ranks its
+`show --sample` reads the committed sample match (`data/sample/match-26618.json`), ranks its
 shots by xG, rolls them up per team, and prints the headline finding — offline, no
 network, no secrets. For your own match, use the sample JSON shape with both teams, the score and the complete shot list. The same integrity checks apply.
 

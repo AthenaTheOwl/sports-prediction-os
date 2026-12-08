@@ -11,12 +11,16 @@ the contract those richer numbers will slot into.
 from __future__ import annotations
 
 import json
+import sysconfig
 import math
 from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+PUBLISHED_REPORT = Path(__file__).resolve().parent / "reports" / "2026-12-06-north-london.md"
 SAMPLE_MATCH = REPO_ROOT / "data" / "sample" / "match-26618.json"
+if not SAMPLE_MATCH.is_file():
+    SAMPLE_MATCH = Path(sysconfig.get_path("data")) / "share/sports-prediction-os/match-26618.json"
 
 # Results that put the ball in the net (for actual-goal accounting).
 _GOAL_RESULTS = {"Goal"}

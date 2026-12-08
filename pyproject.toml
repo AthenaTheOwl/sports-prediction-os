@@ -41,3 +41,9 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.setuptools.package-data]
+sports_os = ["reports/*.md"]
+
+[tool.setuptools.data-files]
+"share/sports-prediction-os" = ["data/sample/match-26618.json"]
