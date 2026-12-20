@@ -1,0 +1,23 @@
+[
+  {
+    "teams": [
+      {"name": "Brighton & Hove Albion", "goals": 4, "shots": 26, "on_target": 9},
+      {"name": "Ipswich Town", "goals": 0, "shots": 6, "on_target": 4}
+    ],
+    "source": "https://www.espn.com/soccer/team-stats/_/gameId/401878739/league/eng.1"
+  },
+  {
+    "teams": [
+      {"name": "Nottingham Forest", "goals": 2, "shots": 18, "on_target": 5},
+      {"name": "Everton", "goals": 1, "shots": 8, "on_target": 3}
+    ],
+    "source": "https://www.espn.com/soccer/team-stats/_/gameId/401879198/league/eng.1"
+  },
+  {
+    "teams": [
+      {"name": "Sunderland", "goals": 2, "shots": 16, "on_target": 5},
+      {"name": "Crystal Palace", "goals": 2, "shots": 7, "on_target": 4}
+    ],
+    "source": "https://www.espn.com/soccer/team-stats/_/gameId/401878738/league/eng.1"
+  }
+]

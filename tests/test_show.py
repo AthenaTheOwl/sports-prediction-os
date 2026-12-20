@@ -127,6 +127,7 @@ def test_headline_threshold_uses_the_displayed_two_dp_gap(tmp_path) -> None:
 def test_published_match_is_the_default(capsys) -> None:
     assert main(["show"]) == 0
     report = capsys.readouterr().out
-    assert "Tottenham Hotspur 1-1 Arsenal" in report
-    assert "1.81 expected goals" in report and "0.95" in report
-    assert "0.86 xG gap" in report and "premierleague.com" in report
+    assert "Brighton & Hove Albion 4-0 Ipswich Town" in report
+    assert "four of six attempts on target (66.7%)" in report
+    assert "nine of 26 on target (34.6%)" in report
+    assert "401878739" in report

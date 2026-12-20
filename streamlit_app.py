@@ -34,11 +34,38 @@ def load_match() -> dict:
 
 
 st.title("sports-prediction-os")
-view = st.radio("Match view", ["December 6 derby report", "Shot lab"], horizontal=True)
-if view == "December 6 derby report":
-    from sports_os.analysis import PUBLISHED_REPORT
+view = st.radio("Match view", ["December 20 matchday", "December 6 derby report", "Shot lab"], horizontal=True)
+if view == "December 20 matchday":
+    from sports_os.analysis import PUBLISHED_REPORT, REPORTS
 
     st.markdown(PUBLISHED_REPORT.read_text(encoding="utf-8"))
+    st.subheader("Compare the shot counts")
+    st.caption("Three Premier League games kicked off at 14:00 GMT. All figures below are final.")
+    fixtures = json.loads((REPORTS / "2026-12-20-shot-counts.json").read_text(encoding="utf-8"))
+    fixture = st.selectbox(
+        "Match",
+        fixtures,
+        format_func=lambda item: " v ".join(team["name"] for team in item["teams"]),
+    )
+    home, away = fixture["teams"]
+    st.write(f"{home['name']} {home['goals']}–{away['goals']} {away['name']}")
+    total = home["shots"] + away["shots"]
+    rows = []
+    for team in fixture["teams"]:
+        shots, on_target = team["shots"], team["on_target"]
+        rows.append({
+            "Team": team["name"],
+            "Share of match attempts": f"{shots}/{total} ({shots / total:.1%})" if total else "No attempts",
+            "On target / own attempts": f"{on_target}/{shots} ({on_target / shots:.1%})" if shots else "No attempts",
+        })
+    st.table(rows)
+    st.markdown(f"[Check the match figures at ESPN]({fixture['source']})")
+    st.stop()
+
+if view == "December 6 derby report":
+    from sports_os.analysis import REPORTS
+
+    st.markdown((REPORTS / "2026-12-06-north-london.md").read_text(encoding="utf-8"))
     st.stop()
 
 st.caption(
