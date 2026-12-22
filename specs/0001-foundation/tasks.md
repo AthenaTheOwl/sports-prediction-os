@@ -1,4 +1,4 @@
-# Spec 0001 — Tasks
+# Spec 0001: Tasks
 
 - [x] R-FND-001 scaffold: README + LICENSE + NOTICE + AGENTS.md + pyproject.toml + .gitignore
 - [x] R-FND-002 source registry: `config/sources.yaml` + `src/sports_os/registry.py` + tests

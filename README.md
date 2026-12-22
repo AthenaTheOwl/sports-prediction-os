@@ -4,7 +4,7 @@ Ipswich put a higher share of its attempts on target and lost 4–0. The [Decemb
 
 ## What it does
 
-Most public soccer projects predict the winner. That's a crowded, boring corner —
+Most public soccer projects predict the winner. That's a crowded, boring corner:
 the result of a match is the least information-dense thing about it. The interesting
 signal lives one layer down, in possession value and shot quality: who created the
 better chances, who converted above or below them, which actions moved the
@@ -16,13 +16,13 @@ verdict on who the scoreline ran ahead of. The data layer fetches Understat even
 data for the big-six European leagues (with an offline fixture fallback so the demo
 never touches the network), and the value layer leans on
 [socceraction](https://github.com/ML-KULeuven/socceraction) (MIT, KU Leuven) for
-VAEP and xT off SPADL action streams — battle-tested primitives, wrapped, not
+VAEP and xT off SPADL action streams: battle-tested primitives, wrapped, not
 reinvented. There's a weekly eval loop in the plan: hold out the most recent
 matchday, recompute on the prior four weeks, and check whether the highest-value
 actions on Saturday matched the goals and assists that happened. A loop,
 not a one-shot demo.
 
-It is not a betting product. No live feed, no money in the loop — just an honest
+It is not a betting product, has no live feed and keeps no money in the loop. The repo is an honest
 analytical surface backed by public data.
 
 ## Try it
@@ -37,7 +37,7 @@ uv run sports-os show --match path/to/match.json  # read your own artifact
 ```
 
 `show --sample` reads the committed sample match (`data/sample/match-26618.json`), ranks its
-shots by xG, rolls them up per team, and prints the headline finding — offline, no
+shots by xG, rolls them up per team, and prints the headline finding, offline, no
 network, no secrets. For your own match, use the sample JSON shape with both teams, the score and the complete shot list. The same integrity checks apply.
 
 ```
@@ -71,7 +71,7 @@ In the sample, Salah takes the best chance on the pitch at 0.76 xG. Change that 
 
 ## Live demo
 
-`sports-os show` and the Streamlit app read the same committed sample match —
+`sports-os show` and the Streamlit app read the same committed sample match:
 offline, no network, no secrets. The browser version renders the scoreline, three
 metrics (shots / total xG / goals), a per-team summary, an xG-threshold slider over
 the ranked shot list, and the same headline callout.
@@ -90,9 +90,9 @@ branch `main`, main file `streamlit_app.py`.
 ## How it connects
 
 - [supplier-risk-rag-agent](https://github.com/AthenaTheOwl/supplier-risk-rag-agent)
-  — same Streamlit-on-Community-Cloud shape and BYOK deploy pattern; this repo
+  uses the same Streamlit-on-Community-Cloud shape and BYOK deploy pattern; this repo
   reuses that playbook.
-- [promotion-vs-pip](https://github.com/AthenaTheOwl/promotion-vs-pip) — the other
+- [promotion-vs-pip](https://github.com/AthenaTheOwl/promotion-vs-pip): the other
   playful surface in the portfolio, same eval-discipline spine pointed at a
   different question.
 
@@ -116,7 +116,7 @@ streamlit_app.py      the interactive surface over the same read
 
 ## Status
 
-v0.1 partial — the ingest + analyze CLI and the Understat fetcher (with offline
+v0.1 partial: the ingest + analyze CLI and the Understat fetcher (with offline
 fixture fallback) run today; the socceraction/StatsBomb integration, the deployed
 Streamlit demo, and the first weekly eval run are the next passes. See
 [ops/STATUS.md](ops/STATUS.md).

@@ -1,4 +1,4 @@
-# Spec 0003 — Tasks
+# Spec 0003: Tasks
 
 - [x] R-OPS-001 RunManifest Pydantic model + RunKind enum
 - [x] R-OPS-002 canonical_id hash function

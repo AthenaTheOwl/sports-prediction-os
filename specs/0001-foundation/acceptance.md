@@ -1,4 +1,4 @@
-# Spec 0001 — Acceptance
+# Spec 0001: Acceptance
 
 ```bash
 cd e:/claude_code/random-apps/sports-prediction-os
