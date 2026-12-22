@@ -1,4 +1,4 @@
-# Spec 0001 — Design
+# Spec 0001: Design
 
 ## Layered architecture
 

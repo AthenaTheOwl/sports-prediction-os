@@ -1,4 +1,4 @@
-# Spec 0003 — Design
+# Spec 0003: Design
 
 ## Why a manifest
 
@@ -6,7 +6,7 @@ Three reasons:
 
 1. **Replay.** A future replay-strict harness needs to know what
    produced this output. The manifest carries inputs, code_sha, and
-   fixture_sha256 — enough to ask "given these refs, would the same
+   fixture_sha256, enough to ask "given these refs, would the same
    run produce the same output?"
 
 2. **Dedup.** A weekly cron that re-ingests the same matches should
@@ -32,7 +32,7 @@ benefits:
 
 The other ledger repos all read `datetime.utcnow()` implicitly inside
 `write_*` functions. That broke replay determinism more than once during
-the W22 chaos suite. sports-os refuses to do that — every call site
+the W22 chaos suite. sports-os refuses to do that: every call site
 either passes `run_date="2026-06-05"` directly or injects `today=`. The
 test suite proves both paths work.
 
