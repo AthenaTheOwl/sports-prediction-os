@@ -34,11 +34,21 @@ def load_match() -> dict:
 
 
 st.title("sports-prediction-os")
-view = st.radio("Match view", ["December 20 matchday", "December 6 derby report", "Shot lab"], horizontal=True)
-if view == "December 20 matchday":
-    from sports_os.analysis import PUBLISHED_REPORT, REPORTS
+view = st.radio(
+    "Match view",
+    ["December 21 report", "December 20 matchday", "December 6 derby report", "Shot lab"],
+    horizontal=True,
+)
+if view == "December 21 report":
+    from sports_os.analysis import PUBLISHED_REPORT
 
     st.markdown(PUBLISHED_REPORT.read_text(encoding="utf-8"))
+    st.stop()
+
+if view == "December 20 matchday":
+    from sports_os.analysis import REPORTS
+
+    st.markdown((REPORTS / "2026-12-20-brighton-ipswich.md").read_text(encoding="utf-8"))
     st.subheader("Compare the shot counts")
     st.caption("Three Premier League games kicked off at 14:00 GMT. All figures below are final.")
     fixtures = json.loads((REPORTS / "2026-12-20-shot-counts.json").read_text(encoding="utf-8"))
