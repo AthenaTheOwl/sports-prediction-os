@@ -1,6 +1,6 @@
 # sports-prediction-os
 
-Ipswich put a higher share of its attempts on target and lost 4–0. The [December 20 report](src/sports_os/reports/2026-12-20-brighton-ipswich.md) opens by default. In the Streamlit app, pick one of the three 14:00 GMT games and compare each side’s share of all shots with its on-target rate. The [December 6 derby report](src/sports_os/reports/2026-12-06-north-london.md) uses the Premier League’s team xG. The separate shot lab takes individual events.
+Chelsea took 19 shots to Aston Villa's eight on December 21 and lost 2–0. The [December 21 report](src/sports_os/reports/2026-12-21-chelsea-aston-villa.md) opens by default and shows when Chelsea's chances came: most of their expected goals arrived from the 88th minute on. In the Streamlit app, the [December 20 matchday](src/sports_os/reports/2026-12-20-brighton-ipswich.md) lets you pick one of three games and compare each side's share of all shots with its on-target rate. The [December 6 derby report](src/sports_os/reports/2026-12-06-north-london.md) uses the Premier League's team xG. The separate shot lab takes individual events.
 
 ## What it does
 
@@ -31,7 +31,7 @@ analytical surface backed by public data.
 git clone https://github.com/AthenaTheOwl/sports-prediction-os
 cd sports-prediction-os
 uv sync
-uv run sports-os show           # December 20 Brighton–Ipswich report
+uv run sports-os show           # December 21 Chelsea–Aston Villa report
 uv run sports-os show --sample  # illustrative shot-level match
 uv run sports-os show --match path/to/match.json  # read your own artifact
 ```
